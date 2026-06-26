@@ -1,0 +1,1 @@
+flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
