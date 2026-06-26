@@ -1,0 +1,1 @@
+DB passwords (.env), permissions, full docker-compose.yml explained line by line, startup, admin account, occ fixes, HTTPS via Tailscale, the MariaDB version gotcha, role separation
