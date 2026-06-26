@@ -1,0 +1,1 @@
+disk/power failures, VPN confilct, upload timeouts, Nextcloud warnings, diagnostic commands
