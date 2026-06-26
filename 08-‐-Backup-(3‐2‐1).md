@@ -1,0 +1,1 @@
+why it's mandatory, the 3-2-1 rule, restic/Borg, what to back up (library + DB dumps), offsite copy, why RAID and partitions aren't backups
