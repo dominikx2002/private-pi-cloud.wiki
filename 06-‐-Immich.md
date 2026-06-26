@@ -1,0 +1,1 @@
+downloading official files, .env config, the 4 containers, admin account, storage template, HTTPS on port 8443, external domain
