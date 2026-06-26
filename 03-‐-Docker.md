@@ -1,0 +1,1 @@
+installing Docker, user group, verification, folder structure (config vs data) with the philosophy
