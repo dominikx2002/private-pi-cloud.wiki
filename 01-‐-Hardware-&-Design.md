@@ -16,8 +16,7 @@ The trade is deliberate: you accept a little less convenience (a separate app, o
 | Boot / rescue media | microSD card (A2) | Initial install, then kept as a rescue card |
 | Power supply | **Official Raspberry Pi 27 W (5 V / 5 A USB-C)** [⁴](#notes) | Power — **not optional** |
 
-### Notes
-
+> [!INFO]
 **¹ RAM — 8 GB recommended, 4 GB also works.**
 The **4 GB** model runs this setup too, but it's tight, because you're running two full stacks at once (Immich + Nextcloud and their databases). On 4 GB, expect to lighten the load — for example disabling or limiting Immich's machine-learning (face/object recognition), which is the most memory-hungry part. If you can choose, **8 GB** gives real breathing room and is worth the small extra cost.
 
@@ -26,7 +25,8 @@ The Argon NEO 5 is just an enclosure with a built-in NVMe board — convenient, 
 
 > This is also where you can **go bigger if you want redundancy at the hardware level**: there are **multi-drive HATs** (e.g. dual- or quad-M.2 boards) that let you attach several SSDs and build a **RAID array** (RAID 1 mirroring, RAID 5, etc.). That gives you fault tolerance *at the disk level* — if one drive dies, the array keeps running.
 
-> ⚠️ **But remember: RAID is not a backup.** RAID (including RAID 5) protects against a *disk failing*, and gives continuity — but it does **not** protect against accidental deletion (it deletes from all drives at once), ransomware, human error, or fire. You still need the **[3-2-1 backup](08-Backup-3-2-1)** with an off-site copy regardless of RAID. RAID is a "stay-online-when-a-disk-dies" feature, not a substitute for backups. For a single-user family cloud, a single fast NVMe + a proper 3-2-1 backup is simpler and protects you against *more* failure modes than RAID alone.
+> [!WARNING]
+> **But remember: RAID is not a backup.** RAID (including RAID 5) protects against a *disk failing*, and gives continuity — but it does **not** protect against accidental deletion (it deletes from all drives at once), ransomware, human error, or fire. You still need the **[3-2-1 backup](08-Backup-3-2-1)** with an off-site copy regardless of RAID. RAID is a "stay-online-when-a-disk-dies" feature, not a substitute for backups. For a single-user family cloud, a single fast NVMe + a proper 3-2-1 backup is simpler and protects you against *more* failure modes than RAID alone.
 
 **³ Disk — any reputable M.2 2280 NVMe SSD works.**
 The MSI Spatium M461 is just what was used here. Any quality **M.2 2280 NVMe** drive (M-key) compatible with your HAT will do. A few points:
