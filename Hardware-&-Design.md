@@ -122,7 +122,7 @@ After setup, the services live at these addresses (all reached through Tailscale
 | SSH (via Tailscale) | `ssh <USER>@pi-cloud` |
 | SSH (home Wi-Fi) | `ssh <USER>@pi-cloud.local` |
 
-> Why does Immich use port **8443**? Tailscale's HTTPS feature (`tailscale serve`) gives one service the "main" HTTPS address on port 443 (Nextcloud here). A second service needs its own HTTPS endpoint, so Immich is served on port 8443. This is covered in detail on The [[06 ‐ Immich]] page.
+> Why does Immich use port **8443**? Tailscale's HTTPS feature (`tailscale serve`) gives one service the "main" HTTPS address on port 443 (Nextcloud here). A second service needs its own HTTPS endpoint, so Immich is served on port 8443. This is covered in detail on The [[Immich]] page.
 
 ***
 
