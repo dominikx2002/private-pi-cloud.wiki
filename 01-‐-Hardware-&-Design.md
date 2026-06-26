@@ -140,11 +140,11 @@ After setup, the services live at these addresses (all reached through Tailscale
 
 ## What you'll build (overview)
 The stages, in order:
-1. [[OS on NVMe]] - clean system booting from the SSD; SD card retired to rescue duty.
-2. [[Docker]] - the engine, plus a tidy folder layout (config separate from data).
-3. [[Tailscale]] - secure remote access.
-4. [[Nextcloud]] - files, over HTTPS.
-5. [[Immich]] - photos, over HTTPS.
-6. [[Phones & photo backup]] - connect devices, auto-backup.
-7. [[Backup (3‐2‐1)]] - the step that actually makes your data _safe_.
+1. [[02 ‐ OS on NVMe]] - clean system booting from the SSD; SD card retired to rescue duty.
+2. [[03 ‐ Docker]] - the engine, plus a tidy folder layout (config separate from data).
+3. [[04 ‐ Tailscale]] - secure remote access.
+4. [[05 ‐ Nextcloud]] - files, over HTTPS.
+5. [[06 ‐ Immich]] - photos, over HTTPS.
+6. [[07 ‐ Phones & photo backup]] - connect devices, auto-backup.
+7. [[08 ‐ Backup (3‐2‐1)]] - the step that actually makes your data _safe_.
 Each stage has its own Wiki page (see the sidebar).
