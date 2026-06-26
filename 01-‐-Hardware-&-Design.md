@@ -1,0 +1,1 @@
+hardware list with reasoning, design decisions (Immich vs Nextcloud, plaintext files, shared pool), service address scheme
