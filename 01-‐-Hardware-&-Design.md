@@ -126,4 +126,24 @@ After setup, the services live at these addresses (all reached through Tailscale
 
 > Why does Immich use port **8443**? Tailscale's HTTPS feature (`tailscale serve`) gives one service the "main" HTTPS address on port 443 (Nextcloud here). A second service needs its own HTTPS endpoint, so Immich is served on port 8443. This is covered in detail on The [[06 ‐ Immich]] page.
 
+***
+
+### Prerequisites
+
+> [!IMPORTANT]
+> This guide assumes you are comfortable with:
+>
+> * A **Terminal / SSH** - everything is done over ssh on a headless (no-desktop) system.
+> * Basic command-line editing (nano) and reading command output.
+>
+> You do **not** need prior Docker experience - the Docker concepts are introduces as we go. Familiarity with how containers, images, and volumes work will help, but the steps are written to be followed without it.
+
+***
+
+## What you'll build (overview)
+The stages, in order:
+1. **OS on NVMe** - clean system booting from the SSD; SD card retired to rescue duty. [[02 - ]]
+2. **Docker** - the engine, plus a tidy folder layout (config separate from data).
+
+
 hardware list with reasoning, design decisions (Immich vs Nextcloud, plaintext files, shared pool), service address scheme
