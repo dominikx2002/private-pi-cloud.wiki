@@ -147,4 +147,5 @@ The stages, in order:
 5. [[06 ‐ Immich]] - photos, over HTTPS.
 6. [[07 ‐ Phones & photo backup]] - connect devices, auto-backup.
 7. [[08 ‐ Backup (3‐2‐1)]] - the step that actually makes your data _safe_.
+
 Each stage has its own Wiki page (see the sidebar).
