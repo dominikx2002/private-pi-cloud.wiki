@@ -1,0 +1,1 @@
+install, login, MagicDNS, HTTPS, device apps, how local vs remote access works
