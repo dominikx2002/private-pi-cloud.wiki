@@ -74,7 +74,7 @@ Running both on one Pi gives each tool its strongest job.
 
 > There were also considered **Ente**. **Why not Ente?** Ente is strong, privacy-focused photo app (end-to-end encrypted, great iOS background backup, easy sharing). It was rejected here for one decisive reason: its **mandatory encryption** conflicts with the goal of having **plaintext, recoverable files** on your own disk. With Ente, the files on disk are unreadable ciphertext - you'd need its CLI to export a decrypted copy. With Immich, the photos already sit as normal files in a folder. For a "keep my data recoverable on my own hardware" goal, Immich is the better fit.
 
-<br>
+***
 
 ### Plaintext files as the foundation
 Immich stores photos as **ordinary files** on disk (under `~/data/immich/library/<user>/YYYY/YYYY-MM-DD/`), not ecrypted blobs. This means:
@@ -84,9 +84,9 @@ Immich stores photos as **ordinary files** on disk (under `~/data/immich/library
 
 Security at rest is then handled by **other layers** (Tailscale so nothing is publicly exposed, optionaly full-disk LUKS encryption so a stolen disk is useless) - without giving up plaintext recoverability.
 
-<br>
+***
 
-## <img src="https://cdn.simpleicons.org/tailscale" width="22" align="absmiddle"/> Tailscale for access - never public exposure
+## <img src="https://cdn.simpleicons.org/tailscale" width="30" align="absmiddle"/> Tailscale for access - never public exposure
 
 Remote access is a real problem: how does a phone outside the home reach your Pi safely? Two options exist:
 1. **Tailscale (chosen):** a private, encrypted mesh network between your devices. Nothing is exposed to the public internet. Simple, secure, low-maintenance.
@@ -94,20 +94,36 @@ Remote access is a real problem: how does a phone outside the home reach your Pi
 
 Tailscale wins decisively for a private family cloud. Note taht **at home, on the same Wi-Fi, Immich reaches the server directly - tailscale is only needed when _away_ from home.
 
-<br>
+***
 
-## Everything in <img src="https://cdn.simpleicons.org/docker" width="22" align="absmiddle"/> Docker
+## Everything in <img src="https://cdn.simpleicons.org/docker" width="38" align="absmiddle"/> Docker
 
 All services tun as **Docker containers**. Benefits:
 * **Isolation** - each app carries its own dependencies; no version conflicts (Immich's PostgreSQL and Nextcloud's MariaDB live side by side without seeing each other).
 * **Safe updates** - update ore remove a container without disturbing the rest; data lives on disk (volumes/bind mounts), so it survives container rebuilds.
 * **Reproducibility** - the whole setup is "a compose file + data folders." Moving to new hardwre is copying those.
 
-<br>
+***
 
 ### Shared storage pool - no quotas
 The 1 TB is treated as a single shared pool ("whoever fills it first, fills it"), rather then craving fixed per-user partitions. Reasoning:
 * Fixed partitions waste space - if one app grows and another stays small, you can't lend the free space without re-partitioning.
 * Soft **per-userr quotas** (built into both Immich and Nextcloud) can be added later in one click if needed, and they're upper limits, not reservations, so nothing is wasted.
+
+***
+
+### Address scheme
+> [!NOTE]
+**Placeholders used**: `<USER>` is your Linux username, `TAILNET` is your Tailscale network name (e.g. `tail57f9fd`). Substitute your own values.
+
+After setup, the services live at these addresses (all reached through Tailscale, except local home Wi-Fi):
+| Service | Address |
+|---|---|
+| Nextcloud | `https://pi-cloud.<TAILNET>.ts.net` |
+| Immich | `https://pi-cloud.<TAILNET>.ts.net:8443` |
+| SSH (via Tailscale) | `ssh <USER>@pi-cloud` |
+| SSH (home Wi-Fi) | `ssh <USER>@pi-cloud.local` |
+
+> Why does Immich use port **8443**? Tailscale's HTTPS feature (`tailscale serve`) gives one service the "main" HTTPS address on port 443 (Nextcloud here). A second service needs its own HTTPS endpoint, so Immich is served on port 8443. This is covered in detail on The Immich page.
 
 hardware list with reasoning, design decisions (Immich vs Nextcloud, plaintext files, shared pool), service address scheme
