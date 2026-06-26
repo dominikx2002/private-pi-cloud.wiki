@@ -6,8 +6,6 @@ Replace iCloud with private cloud that lives **in your home, on your hardware, w
 
 The trade is deliberate: you accept a little less convenience (a separate app, occasional manual sync) in exchange for **full control, privacy, and ownership** of your data.
 
-<br>
-
 # Hardware
 
 | Component | Model used here | Role |
