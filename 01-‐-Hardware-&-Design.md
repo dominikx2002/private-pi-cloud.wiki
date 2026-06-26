@@ -142,7 +142,7 @@ After setup, the services live at these addresses (all reached through Tailscale
 
 ## What you'll build (overview)
 The stages, in order:
-1. [[02 - OS on NVMe]] - clean system booting from the SSD; SD card retired to rescue duty.
+1. [[02 ‐ OS on NVMe]] - clean system booting from the SSD; SD card retired to rescue duty.
 2. **Docker** - the engine, plus a tidy folder layout (config separate from data).
 
 
