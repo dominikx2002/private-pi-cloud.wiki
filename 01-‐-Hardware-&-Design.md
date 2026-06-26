@@ -6,6 +6,8 @@ Replace iCloud with private cloud that lives **in your home, on your hardware, w
 
 The trade is deliberate: you accept a little less convenience (a separate app, occasional manual sync) in exchange for **full control, privacy, and ownership** of your data.
 
+<br>
+
 # Hardware
 
 | Component | Model used here | Role |
@@ -44,12 +46,68 @@ A Pi 5 with an NVMe under load draws current spikes; an underpowered supply caus
 
 ***
 
+## Why these choices
+**Raspberry Pi 5 with 8 GB RAM**. This setup runs **two full appliaction stacks at once:**
+Immich (server + machine-learning + PostgreSQL + Redis) and Nextcloud (PHP / Apache + MariaDB + Redis). On 4 GB this is cramped, especially when Immich's face-recognition kicks in. On 8 FB it all fits comfortably.
+
+**NVMe SSD insted of running everything from the SD card**. This matters more than it first appears, for two reasons:
+* **Speed - especially random I/O**. Sequintial transfer (big file copies) on a microSD tops out around 50-90 MB/s; an NVMe on the Pi 5 does ~450 MB/s (PCIe Gen 2 default) or ~800-900 MB/s if you force Gen 3. But real win is **random I/O (IOPS)** - lots of tiny scattered reads/writes - where NVMe beats SD by _orders of magnitude_. And random I/O is exactly this workload: databases (Immich's PostgreSQL, Nextcloud's MariaDB) constantly writing small records, thumbnail generation, indexing, syncing thousands of small files. The database is what decides how responsive the apps feel.
+* **Endurance** - SD cards wear out and corrupt under constant write load. A server running databases and logs 24/7 is a write machine. SD-card death under that load is a matter of _when, not if_. This is the main reason people move the OS off the SD card entirely.
+
+> [!NOTE]
+After cloning the OS to the NVMe, the microSD is kept aside as emergency boot media. If the NMVe ever fails or the configuration breaks, you insert the SD card and have something to boot from.
+
+<br>
+
 # Design decisions
 These are the choices that shape the whole project. They were made deliberately - here's the reasoning, so you can change them knowingly if your priorities differ.
 
 ### <img src="https://cdn.simpleicons.org/immich" width="30" align="absmiddle"/> Immich for photos,&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/nextcloud/0082C9" width="38" align="absmiddle"/> Nextcloud for files
 
 These solve **different problems** and complement each other rather than competing:
+* **Immich** is a specialised photo app - the closest self-hosted experience to iCloud Photos / Google Photos. Auto-backup from the phone,fast timeline, face & object recognition, search. It is purpose-built for media, so it's faster and smarter with photos than enything general-purpose.
+* **Nextcloud is a general cloud suite - files, documents, and optionally contacts/calendar. Think of it as your "iCloud Drive". Its photo module exist but is weaker then Immich.
 
+So: **Immich = your iCloud Photos, Nextcloud = your iCloud Drive**
+
+Running both on one Pi gives each tool its strongest job.
+
+> There were also considered **Ente**. **Why not Ente?** Ente is strong, privacy-focused photo app (end-to-end encrypted, great iOS background backup, easy sharing). It was rejected here for one decisive reason: its **mandatory encryption** conflicts with the goal of having **plaintext, recoverable files** on your own disk. With Ente, the files on disk are unreadable ciphertext - you'd need its CLI to export a decrypted copy. With Immich, the photos already sit as normal files in a folder. For a "keep my data recoverable on my own hardware" goal, Immich is the better fit.
+
+<br>
+
+### Plaintext files as the foundation
+Immich stores photos as **ordinary files** on disk (under `~/data/immich/library/<user>/YYYY/YYYY-MM-DD/`), not ecrypted blobs. This means:
+* Maximum recoverability - even if Immich itself broke, the photos are just files sitting there.
+* Trivial backups - you can copy the folder to another disk.
+* The "copy of the photos" you might keep elsewhere (e.g. in Nextcloud) becomes a simple folder copy, not a complex decrypt-and-export step.
+
+Security at rest is then handled by **other layers** (Tailscale so nothing is publicly exposed, optionaly full-disk LUKS encryption so a stolen disk is useless) - without giving up plaintext recoverability.
+
+<br>
+
+## <img src="https://cdn.simpleicons.org/tailscale" width="22" align="absmiddle"/> Tailscale for access - never public exposure
+
+Remote access is a real problem: how does a phone outside the home reach your Pi safely? Two options exist:
+1. **Tailscale (chosen):** a private, encrypted mesh network between your devices. Nothing is exposed to the public internet. Simple, secure, low-maintenance.
+2. **Public exposure (rejected):** port-forwarding on the router + a domain + certificates + hardening. This turns your Pi into a target for every scanner on the internet - unacceptable for a server holding personal photos and data.
+
+Tailscale wins decisively for a private family cloud. Note taht **at home, on the same Wi-Fi, Immich reaches the server directly - tailscale is only needed when _away_ from home.
+
+<br>
+
+## Everything in <img src="https://cdn.simpleicons.org/docker" width="22" align="absmiddle"/> Docker
+
+All services tun as **Docker containers**. Benefits:
+* **Isolation** - each app carries its own dependencies; no version conflicts (Immich's PostgreSQL and Nextcloud's MariaDB live side by side without seeing each other).
+* **Safe updates** - update ore remove a container without disturbing the rest; data lives on disk (volumes/bind mounts), so it survives container rebuilds.
+* **Reproducibility** - the whole setup is "a compose file + data folders." Moving to new hardwre is copying those.
+
+<br>
+
+### Shared storage pool - no quotas
+The 1 TB is treated as a single shared pool ("whoever fills it first, fills it"), rather then craving fixed per-user partitions. Reasoning:
+* Fixed partitions waste space - if one app grows and another stays small, you can't lend the free space without re-partitioning.
+* Soft **per-userr quotas** (built into both Immich and Nextcloud) can be added later in one click if needed, and they're upper limits, not reservations, so nothing is wasted.
 
 hardware list with reasoning, design decisions (Immich vs Nextcloud, plaintext files, shared pool), service address scheme
