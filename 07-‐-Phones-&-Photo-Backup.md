@@ -1,0 +1,1 @@
+connecting a phone (Tailscale + Immich), server address, auto-backup, two addresses (home/away), one account on multiple devices, the iOS limitation, family onboarding
