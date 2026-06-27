@@ -38,6 +38,8 @@ Once the configuration is complete, safetly eject the microSD card. That's it fo
 
 ***
 
+<br>
+
 # Step 2 - First boot, updates, and bootloader
 > [!NOTE]
 > You can also configure the Pi directly by attaching a monitor and keyboard to it — but the whole point of a headless setup is doing it remotely over SSH. To do that, your own computer needs an **SSH client**. On **macOS and Linux** it's built in (just open the Terminal); on **Windows** it's normally included too. SSH is available almost everywhere by default, but if for some reason it isn't, see the official Raspberry Pi guide on how to set it up: [Raspberry Pi — Remote access (SSH)](https://www.raspberrypi.com/documentation/computers/remote-access.html).
@@ -85,6 +87,8 @@ vcgencmd bootloader_version
 
 ***
 
+<br>
+
 # Step 3 - Confirm the NVMe is detected
 
 Before cloning anything, make sure the Pi actually sees the disk:
@@ -119,6 +123,8 @@ dmesg | grep -i nvme
 **Leave PCIe Gen 3 for later**. The Pi 5 runs PCIe at Gen 2 by default. You can force Gen 3 for extra speed (`dtparam=pciex1_gen=3`), but it's officialy "uncertified" and best added as a final tweak once everything works - not now, so you don't confuse a Gen 3 instability with boot problem.
 
 ***
+
+<br>
 
 # Step 4 - Clone the system onto the NVMe
 We **clone** the running system from the SD card to the NVMe rather than flashing a fresh image. For a headless setup this is safer: the clone carries your working configuration 1:1 (SSH, user, Wi-Fi, hostname), so there's no risk of locking yourself out of the new disk. Since the SD install is brand-new, there's no cruft to carry over.
@@ -156,6 +162,8 @@ It then copies everything (a few minutes). `rpi-clone` automatically sets the co
 
 ***
 
+<br>
+
 # Step 5 - Set the boot order (NVMe first, SD as fallback)
 Tell the Pi to boot from the NVMe first, and fall back to the SD card if the NVMe ever fails:
 ```bash
@@ -173,6 +181,8 @@ Save with `Ctrl+O` then `Enter`, and exit with `Ctrl+X`. The change is applied o
 **How to read `0xf416`** (right to left): `6` = NVMe, `1` = SD card, `4` = USB, `f` = restart/loop. So the Pi tries **NVMe first**, then SD card, then USB. This gives you automatic fallback: if the NVMe ever won't boot, the rescue SD card takes over by itself - even if it's left in the slot.
 
 ***
+
+<br>
 
 # Step 6 - Reboot and verify you're running from the NVMe
 Leave the SD card in for now (we want to confirm the Pi chooses the NVMe anyway):
@@ -197,6 +207,8 @@ A good result looks like:
 
 ***
 
+<br>
+
 # Step 7 - Retire the SD card to rescue duty
 Now make the SD card your emergency boot media:
 ```bash
@@ -215,6 +227,8 @@ lsblk
 
 ***
 
+<br>
+
 # Checkpoint - Stage complete
 You now have:
 - [x] a clean Raspberry Pi OS Lite system running entirely from the NVMe SSD,
@@ -225,6 +239,8 @@ You now have:
 This is the foundation. Next: [[03 ‐ Docker]] - install the container engine and lay out a tidy folder structure for all the services.
 
 ***
+
+<br>
 
 # Troubleshooting
 **`lsblk`** doesn't show **`nvme0n1`**. Add `dtparam=nvme` to `/boot/firmware/config.txt` and `reboot`. If still missing, re-seat the FPC ribbon cable in the case (power off first). Confirm the drive is at least seen at the hardware level with `lspci`.
