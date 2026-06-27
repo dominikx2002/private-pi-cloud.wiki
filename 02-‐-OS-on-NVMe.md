@@ -137,3 +137,30 @@ cd ~/rpi-clone
 sudo cp rpi-clone rpi-clone-setup /usr/local/sbin
 ```
 > `cd ~/rpi-clone` moves you into the downloaded folder. `cp` copies the two program files (`rpi-clone` and `rpi-clone-setup`) into `/usr/local/sbin` — a system folder for admin commands — so you can run `rpi-clone` from anywhere. `sudo` is needed because that folder is system-owned.
+
+### Clone the system to the NVMe:
+```bash
+sudo rpi-clone nvme0n1
+```
+> `rpi-clone nvme0n1` copies your entire running system from the SD card onto the NVMe disk (`nvme0n1`). `sudo` is required because it reads and writes whole disks. The script shows the source (`mmcblk0`) and target (`nvme0n1`), then asks a couple of questions:
+* confirm initialising the disk (creating partitions) → type `yes`
+* an optional label → type something like `pi-cloud` or just press Enter
+
+It then copies everything (a few minutes). `rpi-clone` automatically sets the correct partition IDs and boot configuration on the NVMe, and expands the partition to fill the whole disk — so you'll have the full ~931 GB available, not the SD card's size.
+
+> [!CAUTION]
+`rpi-clone` erases the target disk (`nvme0n1`). That's fine here because the NVMe is empty — but always double-check the device name before running a command that overwrites a disk. Wiping the wrong device is unrecoverable.
+
+***
+
+# Step 5 - Set the boot order (NVMe first, SD as fallback)
+Tell the Pi to boot from the NVMe first, and fall back to the SD card if the NVMe ever fails:
+```bash
+sudo EDITOR=nano rpi-eeprom-config --edit
+```
+> opens the bootloader configuration in a text editor. `rpi-eeprom-config --edit` lets you edit the firmware settings; `EDITOR=nano` tells it to use nano (a beginner-friendly editor) instead of the default. `sudo` is required because this changes firmware.
+
+In the editor, find the `BOOT_ORDER=` line and set it to:
+```txt
+BOOT_ORDER=0xf416
+```
