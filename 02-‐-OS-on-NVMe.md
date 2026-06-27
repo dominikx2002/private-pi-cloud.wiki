@@ -31,6 +31,12 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
 
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/finished_piOS_conf.png" width="600"/>
 
+> [!NOTE]
+Once the configuration is complete, safetly eject the microSD card. That's it foor the imaging step. Move on to the **[first boot](02 ‐ OS on NVMe#Step 2 - First boot, updates, and bootloader)**
 
+***
+
+## Step 2 - First boot, updates, and bootloader
+Insert the card into the Pi, connect the network cable and the official 27 W power supply, and wait ~1 minute. Then connect from your computer:
 
 flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
