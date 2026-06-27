@@ -25,8 +25,11 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
   * **User account**: set uasername & password and **save them** — this is your SSH login. Avoid spaces and special characters in the username (e.g. `admin`).
   * **Wi-Fi**: enter your network name and password **only if** the server will run over Wi-Fi. SSID is your network name. If you'll use an Ethernet cable (recommendedd for a 24/7 server), skip this.
   * **Remote access**: turn **enable SSH** `ON`, password authentication is fine to start. Without this you can't reach the headless Pi.
-  * **Raspberry Pi Connect**: leave it `OFF` — remote access is handled by Tailscale later, so Connect would be redundant.
+  * **Raspberry Pi Connect**: 
+    > Leave it `OFF` Remote access in this project is handled by Tailscale. Running Connect as well is redundant, routes traffic through Raspberry Pi's servers, and adds an unnecessary always-on service.
 * **Writing**: Check provided informations. When everything is set, click **Save**, then confirm. The Imager will erase the card and write the image (a few minutes).
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/finished_piOS_conf.png" width="600"/>
 
 
 
