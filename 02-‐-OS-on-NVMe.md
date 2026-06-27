@@ -34,7 +34,7 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
 
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/finished_piOS_conf.png" width="600"/>
 
-Once the configuration is complete, safely eject the microSD card. That's it for the imaging step. Move on to the **[[first boot](https://claude.ai/chat/02-%E2%80%90-os-on-nvme#step-2---first-boot-updates-and-bootloader)](02-‐-os-on-nvme#step-2---first-boot-updates-and-bootloader)** step **below ↓**.
+Once the configuration is complete, safely eject the microSD card. That's it for the imaging step. Move on to the **[first boot](02-‐-os-on-nvme#step-2---first-boot-updates-and-bootloader)** step **below ↓**.
 
 ***
 
