@@ -20,7 +20,7 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
 * **Operating System**: Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)
 * **Storage**: your inserted microSD card (double check the size, ~64 GB, so you don't pick the wrong disk).
 * **Customization**
-  * **Hostname**: a unique name to identify the device on your network — this guide uses `pi-cloud`. Use only letters, numbers and hyphens. You'll connect to it later as `<YOUR-HOSTNAME>.local`.
+  * **Hostname**: a unique name to identify the device on your network — this guide uses `pi-cloud`. Use only letters, numbers and hyphens. You'll connect to it later as `pi-cloud.local`.
   * **Localisation**: set your capital city (e.g. `Warsaw (Poland)`), time zone (e.g. `Europe/Warsaw`) and keyboard layout (e.g. `pl`).
   * **User account**: set uasername & password and **save them** — this is your SSH login. Avoid spaces and special characters in the username (e.g. `admin`).
   * **Wi-Fi**: enter your network name and password **only if** the server will run over Wi-Fi. SSID is your network name. If you'll use an Ethernet cable (recommendedd for a 24/7 server), skip this.
@@ -32,11 +32,97 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/finished_piOS_conf.png" width="600"/>
 
 > [!NOTE]
-Once the configuration is complete, safetly eject the microSD card. That's it foor the imaging step. Move on to the **[first boot](02-‐-os-on-nvme#step-2---first-boot-updates-and-bootloader)** step **below ↓**.
+Once the configuration is complete, safetly eject the microSD card. That's it for the imaging step. Move on to the **[first boot](02-‐-os-on-nvme#step-2---first-boot-updates-and-bootloader)** step **below ↓**.
 
 ***
 
 # Step 2 - First boot, updates, and bootloader
-Insert the card into the Pi and connect the official 27 W power supply. If you chose **Ethernet**, plug in the network cable now; if you set up **Wi-Fi** during imaging, you can skip the cable — the Pi will join your network on its own. Wait ~1 minute for the first boot, then connect from your computer:
+> [!NOTE]
+> You can also configure the Pi directly by attaching a monitor and keyboard to it — but the whole point of a headless setup is doing it remotely over SSH. To do that, your own computer needs an **SSH client**. On **macOS and Linux** it's built in (just open the Terminal); on **Windows** it's normally included too. SSH is available almost everywhere by default, but if for some reason it isn't, see the official Raspberry Pi guide on how to set it up: [Raspberry Pi — Remote access (SSH)](https://www.raspberrypi.com/documentation/computers/remote-access.html).
 
-flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
+Insert the card into the Pi and connect the official power supply. If you chose **Ethernet**, plug in the network cable now; if you set up **Wi-Fi** during imaging, you can skip the cable — the Pi will join your network on its own. Wait ~1 minute for the first boot, then connect from your **computer**:
+
+```bash
+ssh admin@pi-cloud.local
+```
+> `ssh` opens a [secure remote shell](https://en.wikipedia.org/wiki/Secure_Shell) - a text
+> session on the Pi from your own computer. `admin` is the username you set in the Imager, and `pi-cloud.local` is the Pi's address on your home network (the hostname + `.local`, resolved automatically by mDNS). The first time you connect, it asks you to confirm the host's fingerprint - type `yes`, then enter your password set in [Step 1/Customization/User account](02-‐-os-on-nvme#step-1---flash-raspberry-pi-os-to-the-microsd)
+
+>[!TIP]
+If `pi-cloud.local` doesn't resolve, find the Pi's IP address in your router's device list and connect with `ssh admin@<IP>` instead.
+
+Once you're in:
+### Update the system
+
+```bash
+sudo apt update && sudo apt full-upgrade -y
+```
+> `apt` is the package manager (it installs and updates software). `apt update` refreshes the list of available package versions; `apt full-upgrade` then installs the newest versions of everything already on the system. `sudo` runs the command with administrator rights (required to modify system files). `-y` auto-answers "yes" so it doesn't stop to ask for confirmation. The `&&` means _"run the second command only if the first one succeeded"_.
+
+> [!IMPORTANT]
+Keep the software on your Raspberry Pi up to date. This helps to keep your Raspberry Pi secure from **vulnerabilities** and ensures that you get the latest bug fixes. It also updates your Linux kernel and firmware.
+
+### Update the bootloader (EEPROM)
+This is the tiny firmware that starts the Pi, and an _up-to-date_ version is **critical for booting from NVMe**:
+
+```bash
+sudo rpi-eeprom-update -a
+```
+> `rpi-eeprom-update` manages the Pi's bootloader firmware. The `-a` flag means _"apply all available updates"_. `sudo` is needed because firmware is system-level. This stages the update to be applied on the next restart.
+
+```bash
+sudo reboot
+```
+> restarts the Pi (which also applies the staged bootloader update). Your SSH connection will drop - that's expected. Wait ~1 minute and reconnect with the same `ssh admin@pi-cloud.local` command.
+
+After reconnecting, confirm the bootloader version **(a recent date means you're good)**:
+```bash
+vcgencmd bootloader_version
+```
+> `vcgencmd` queries the Pi's firmware for low-level info; `bootloader_version` prints the date and version of the currently installed bootloader. You're just cheking it updated to a recent build.
+
+***
+
+# Step 3 - Confirm the NVMe is detected
+
+Before cloning anything, make sure the Pi actually sees the disk:
+
+```bash
+lsblk
+```
+> `lsblk` ("list block devices") lists all storage devices and their partitions. Look for a device named `nvme0n1` — that's your SSD. Its reported size will be a bit smaller than the capacity printed on the box (for example, a drive sold as "1 TB" shows as roughly 931 GiB). This is normal: manufacturers count 1 TB as 1,000,000,000,000 bytes, while the system measures in binary units (GiB), so the number always looks a little lower. The SD card appears separately as `mmcblk0`.
+
+If the disk shows up, you can skip to the [4 Step](02-‐-os-on-nvme#4---step-4-clone-the-system-onto-the-nvme) section. If it doesn't, dig a little deeper:
+```bash
+lscpi
+```
+> `lscpi` lists devices on the PCIe bus (the high-speed connection the NVMe uses). You should see an entry like "Non-Volatile memory controller" - that confirms the drive is detected at the hardware level, even if the OS hasn't mounted it yet.
+
+```bash
+dmesg | grep -i nvme
+```
+> `dmesg` prints the kernel's log (messages from the system as it boots and detects hardware). The `|` (pipe) sends that output into `grep`, which filters it; `-i nvme` keeps only lines mentioning "nvme" (case-insensitive). You're looking for lines showing the NVMe device being enabled.
+
+> [!NOTE]
+> Many third-party cases (including the Argon NEO 5) enable the PCIe port automatically, so the disk appears with no extra config. If `nvme0n1` does not show up, add this single line to the end of `/boot/firmware/config.txt` and reboot:
+> ```bash
+> echo "dtparam=nvme" | sudo tee -a /boot/firmware/config.txt > /dev/null
+> ```
+> ```bash
+> sudo reboot
+> ```
+> if it still doesn't appear, the most likely culprit is a loose **FPC ribbon cable** inside the case - power off and re-seat it.
+
+> [!TIP]
+**Leave PCIe Gen 3 for later**. The Pi 5 runs PCIe at Gen 2 by default. You can force Gen 3 for extra speed (`dtparam=pciex1_gen=3`), but it's officialy "uncertified" and best added as a final tweak once everything works - not now, so you don't confuse a Gen 3 instability with boot problem.
+
+***
+
+# Step 4 - Clone the system onto the NVMe
+We **clone** the running system from the SD card to the NVMe rather than flashing a fresh image. For a headless setup this is safer: the clone carries your working configuration 1:1 (SSH, user, Wi-Fi, hostname), so there's no risk of locking yourself out of the new disk. Since the SD install is brand-new, there's no cruft to carry over.
+
+### Install `rpi-clone`, the tool that does the cloning:
+```bash
+sudo apt install -y git
+```
+> installs `git` (a tool for downloading code repositories), which we need to fetch `rpi-clone`. `apt install` adds new software; `-y` auto-confirms.
