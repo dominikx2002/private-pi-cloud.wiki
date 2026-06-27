@@ -2,7 +2,7 @@ This page covers the **foundation:** getting a clean operating system running fr
 
 ### Why the OS goes on the NVMe (not the SD card)
 The SD card is used **only to bootstrap** the system. The final goal is to run everything - OS, databases, Docker, and data - from the NVMe, because:
-* **Speed**, especialy random I/O (databases, thumbnails, indexing) - see the [page 01 ‐ Hardware & Design/Why these choices](01-‐-hardware-&-design#why-these-choices) page.
+* **Speed**, especialy random I/O (databases, thumbnails, indexing) - see the [01 ‐ Hardware & Design/Why these choices](01-‐-hardware-&-design#why-these-choices) section.
 * **Endurance** - SD cards wear out fast under the constant write load of 24/7 server with databases.
 
 # <img src="https://cdn.simpleicons.org/raspberrypi/C51A4A" width="40" align="absmiddle"/> About the Operating System
