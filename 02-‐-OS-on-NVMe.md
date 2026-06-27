@@ -214,10 +214,10 @@ lsblk
 
 # Checkpoint - Stage complete
 You now have:
-- [] a clean Raspberry Pi OS Lite system running entirely from the NVMe SSD,
-- [] the Pi booting from the disk (with the SD card as automatic fallback),
-- [] the microSD retired as a rescue card,
-- [] working SSH access.
+- [X] a clean Raspberry Pi OS Lite system running entirely from the NVMe SSD,
+- [X] the Pi booting from the disk (with the SD card as automatic fallback),
+- [X] the microSD retired as a rescue card,
+- [X] working SSH access.
 
 This is the foundation. Next: [[03 ‐ Docker]] - install the container engine and lay out a tidy folder structure for all the services.
 
