@@ -4,6 +4,7 @@ This page covers the **foundation:** getting a clean operating system running fr
 The SD card is used **only to bootstrap** the system. The final goal is to run everything - OS, databases, Docker, and data - from the NVMe, because:
 * **Speed**, especialy random I/O (databases, thumbnails, indexing) - see the [01 ‐ Hardware & Design/Why these choices](01-‐-hardware-&-design#why-these-choices) section.
 * **Endurance** - SD cards wear out fast under the constant write load of 24/7 server with databases.
+<br>
 
 # <img src="https://cdn.simpleicons.org/raspberrypi/C51A4A" width="40" align="absmiddle"/> About the Operating System
 This project runs on **Raspberry Pi OS Lite (64-bit)** - the first party OS, in its minimal "Lite" edition with no desktop environment. A home server is **_\*headless\*_**:
@@ -13,6 +14,8 @@ you never attach a monitor or keyboard, you manage it entirely over SSH. The des
 
 > [!IMPORTANT]
 > Before you begin, make sure you have everything on hand. See the **[Required devices & tools](Home#required-devices--tools)** on the Home page for the full list of required devices and tools and gather them before starting the steps below.
+
+<br>
 
 # Step 1 - Flash Raspberry Pi OS to the microSD
 On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/). Insert the microSD card into receiver and set:
