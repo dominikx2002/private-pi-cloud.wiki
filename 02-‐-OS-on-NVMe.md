@@ -12,6 +12,6 @@ you never attach a monitor or keyboard, you manage it entirely over SSH. The des
 ***
 
 ## Step 1 - Flash Raspberry Pi OS to the microSD
-On your computer (Mac/PC), install **Raspberry Pi Imager** from (https://www.raspberrypi.com/software/)[Official RaspberryPi Website].
+On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/).
 
 flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
