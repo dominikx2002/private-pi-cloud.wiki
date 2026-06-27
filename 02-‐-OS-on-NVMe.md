@@ -131,4 +131,10 @@ sudo apt install -y git
 cd ~
 git clone https://github.com/geerlingguy/rpi-clone.git
 ```
-> `git clone` downloads a copy of the `rpi-clone` repository from GitHub into a new folder called `rpi-clone` in your current directory.
+> `git clone` downloads a copy of the `rpi-clone` repository from GitHub into a new folder called `rpi-clone` in your user directory.
+
+```bash
+cd ~/rpi-clone
+sudo cp rpi-clone rpi-clone-setup /usr/local/sbin
+```
+> `cd ~/rpi-clone` moves you into the downloaded folder. `cp` copies the two program files (`rpi-clone` and `rpi-clone-setup`) into `/usr/local/sbin` — a system folder for admin commands — so you can run `rpi-clone` from anywhere. `sudo` is needed because that folder is system-owned.
