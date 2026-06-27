@@ -11,7 +11,23 @@ you never attach a monitor or keyboard, you manage it entirely over SSH. The des
 
 ***
 
+> [!IMPORTANT]
+> Before you begin, make sure you have everything on hand. See the **[Required devices & tools](Home#required-devices--tools)** on the Home page for the full list of required devices and tools and gather them before starting the steps below.
+
 ## Step 1 - Flash Raspberry Pi OS to the microSD
-On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/).
+On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/). Insert the microSD card into receiver and set:
+* **Device**: Raspberry Pi 5
+* **Operating System**: Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)
+* **Storage**: your inserted microSD card (double check the size, ~64 GB, so you don't pick the wrong disk).
+* **Customization**
+  * **Hostname**: a unique name to identify the device on your network — this guide uses `pi-cloud`. Use only letters, numbers and hyphens. You'll connect to it later as `<YOUR-HOSTNAME>.local`.
+  * **Localisation**: set your capital city (e.g. `Warsaw (Poland)`), time zone (e.g. `Europe/Warsaw`) and keyboard layout (e.g. `pl`).
+  * **User account**: set uasername & password and **save them** — this is your SSH login. Avoid spaces and special characters in the username (e.g. `admin`).
+  * **Wi-Fi**: enter your network name and password **only if** the server will run over Wi-Fi. SSID is your network name. If you'll use an Ethernet cable (recommendedd for a 24/7 server), skip this.
+  * **Remote access**: turn **enable SSH** `ON`, password authentication is fine to start. Without this you can't reach the headless Pi.
+  * **Raspberry Pi Connect**: leave it `OFF` — remote access is handled by Tailscale later, so Connect would be redundant.
+* **Writing**: Check provided informations. When everything is set, click **Save**, then confirm. The Imager will erase the card and write the image (a few minutes).
+
+
 
 flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
