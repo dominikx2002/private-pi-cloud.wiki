@@ -202,7 +202,7 @@ lslbk
 ```
 You should see `nvme0n1p2` mounted at `/` and using the full disk size. The SD card (`mmcblk0`) will be present but with no mountpoints — confirming the system isn't using it.
 
-A good result looks like:
+A good result looks like:<br>
 
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/lsblk.png" width="600"/>
 
