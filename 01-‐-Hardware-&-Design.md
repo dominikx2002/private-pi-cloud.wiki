@@ -39,7 +39,7 @@ The trade is deliberate: you accept a little less convenience (a separate app, o
 ***
 
 **⁽⁴⁾ Power supply — genuinely not optional.** Use the official Raspberry Pi 27 W (5 V / 5 A USB-C) supply. 
-> [!IMPORTANT]
+> [!CAUTION]
 A Pi 5 with an NVMe under load draws current spikes; an underpowered supply causes the drive to "drop off" the bus mid-operation, producing `Input/output error` and risking data loss. Do not power it from a phone charger, a random USB-C adapter, or a powered USB hub.
 
 ***
