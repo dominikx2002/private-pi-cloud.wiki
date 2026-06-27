@@ -14,7 +14,7 @@ you never attach a monitor or keyboard, you manage it entirely over SSH. The des
 > [!IMPORTANT]
 > Before you begin, make sure you have everything on hand. See the **[Required devices & tools](Home#required-devices--tools)** on the Home page for the full list of required devices and tools and gather them before starting the steps below.
 
-## Step 1 - Flash Raspberry Pi OS to the microSD
+# Step 1 - Flash Raspberry Pi OS to the microSD
 On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/). Insert the microSD card into receiver and set:
 * **Device**: Raspberry Pi 5
 * **Operating System**: Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)
@@ -32,11 +32,11 @@ On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official Raspbe
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/finished_piOS_conf.png" width="600"/>
 
 > [!NOTE]
-Once the configuration is complete, safetly eject the microSD card. That's it foor the imaging step. Move on to the **[first boot](02 ‐ OS on NVMe#Step 2 - First boot, updates, and bootloader)**
+Once the configuration is complete, safetly eject the microSD card. That's it foor the imaging step. Move on to the **[first boot](Strona#step-2---first-boot-updates-and-bootloader)** step **below ↓**.
 
 ***
 
-## Step 2 - First boot, updates, and bootloader
-Insert the card into the Pi, connect the network cable and the official 27 W power supply, and wait ~1 minute. Then connect from your computer:
+# Step 2 - First boot, updates, and bootloader
+Insert the card into the Pi and connect the official 27 W power supply. If you chose **Ethernet**, plug in the network cable now; if you set up **Wi-Fi** during imaging, you can skip the cable — the Pi will join your network on its own. Wait ~1 minute for the first boot, then connect from your computer:
 
 flashing Raspberry Pi OS via Imager, first boot & SSH, updates, bootloader EEPROM, disk detection, cloning to NVMe (rpi-clone), boot order, SD as rescue, verification
