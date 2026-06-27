@@ -126,3 +126,9 @@ We **clone** the running system from the SD card to the NVMe rather than flashin
 sudo apt install -y git
 ```
 > installs `git` (a tool for downloading code repositories), which we need to fetch `rpi-clone`. `apt install` adds new software; `-y` auto-confirms.
+
+```bash
+cd ~
+git clone https://github.com/geerlingguy/rpi-clone.git
+```
+> `git clone` downloads a copy of the `rpi-clone` repository from GitHub into a new folder called `rpi-clone` in your current directory.
