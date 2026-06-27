@@ -164,3 +164,30 @@ In the editor, find the `BOOT_ORDER=` line and set it to:
 ```txt
 BOOT_ORDER=0xf416
 ```
+Save with `Ctrl+O` then `Enter`, and exit with `Ctrl+X`. The change is applied on the next reboot.
+
+> [!NOTE]
+**How to read `0xf416`** (right to left): `6` = NVMe, `1` = SD card, `4` = USB, `f` = restart/loop. So the Pi tries **NVMe first**, then SD card, then USB. This gives you automatic fallback: if the NVMe ever won't boot, the rescue SD card takes over by itself - even if it's left in the slot.
+
+***
+
+# Step 6 - Reboot and verify you're running from the NVMe
+Leave the SD card in for now (we want to confirm the Pi chooses the NVMe anyway):
+```bash
+sudo reboot
+```
+> restarts the Pi so the new boot order takes effect. Reconnect over SSH after ~1 minute.
+
+Then check where the system is actually running from:
+```bash
+findmnt /
+```
+> `findmnt /` shows which device is mounted as the root filesystem `/` (the main system drive). The checkpoint: the `SOURCE` must now be `/dev/nvme0n1p2` — meaning you're booting from the NVMe, not the SD card (`mmcblk0p2`).
+
+```bash
+lslbk
+```
+You should see `nvme0n1p2` mounted at `/` and using the full disk size. The SD card (`mmcblk0`) will be present but with no mountpoints — confirming the system isn't using it.
+
+A good result looks like:
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/lsblk.png" width="600"/>
