@@ -191,3 +191,41 @@ You should see `nvme0n1p2` mounted at `/` and using the full disk size. The SD c
 
 A good result looks like:
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/lsblk.png" width="600"/>
+
+***
+
+# Step 7 - Retire the SD card to rescue duty
+Now make the SD card your emergency boot media:
+```bash
+sudo poweroff
+```
+> safely shuts down the Pi completely (unlike `reboot`, it stays off). Wait until it fully powers down (~15–20 s) before unplugging anything.
+
+**Then remove the microSD card** and store it somewhere safe. This is your rescue card: if the NVMe ever fails or you break the configuration, insert it and you have something to boot from.
+
+Power the Pi back on (now without the card), reconnect, and confirm one last time that it boots cleanly from the NVMe alone:
+```bash
+findmnt /
+lsblk
+```
+> the same two checks as before. This time `mmcblk0` should be **gone** from `lsblk` (the card is out), and / should still be on `nvme0n1p2` — proving the Pi runs entirely from the NVMe.
+
+***
+
+# Checkpoint - Stage complete
+You now have:
+- [] a clean Raspberry Pi OS Lite system running entirely from the NVMe SSD,
+- [] the Pi booting from the disk (with the SD card as automatic fallback),
+- [] the microSD retired as a rescue card,
+- [] working SSH access.
+
+This is the foundation. Next: [[03 ‐ Docker]] - install the container engine and lay out a tidy folder structure for all the services.
+
+***
+
+# Troubleshooting
+**`lsblk`** doesn't show **`nvme0n1`**. Add `dtparam=nvme` to `/boot/firmware/config.txt` and `reboot`. If still missing, re-seat the FPC ribbon cable in the case (power off first). Confirm the drive is at least seen at the hardware level with `lspci`.
+
+**`Input/output error`** or commands suddenly fail (**`command not found`**). The NVMe "dropped off" the bus — almost always **underpowered**. Restart physically (unplug power, wait 30 s, replug). Check for voltage drops with `vcgencmd get_throttled` (`0x0` = fine; anything else = under-voltage → use the official 27 W supply). See the [[09 - Troubleshooting]] page.
+
+**`pi-cloud.local` won't connect**. Use the Pi's IP from your router, or wait longer for first boot. mDNS (`.local`) can take a moment to register.
