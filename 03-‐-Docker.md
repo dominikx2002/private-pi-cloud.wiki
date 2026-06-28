@@ -1,7 +1,7 @@
-This page installs **Docker** — the engine that runs every service in this project — and sets up a clean folder structure that keeps your configuration separate from your data. It's a short stage, but the folder layout you create here is used by every page that follows, so it's worth understanding.
+This page installs **Docker** — the engine that runs every **_service_** in this project — and sets up a clean folder structure that keeps your configuration separate from your data. It's a short stage, but the folder layout you create here is used by every page that follows, so it's worth understanding.
 
 > [!NOTE]
-> **Placeholders used:** `<USER>` is your Linux username. Substitute your own value. Every command below is explained in a "What this does" note.
+> This guide uses `admin` as the Linux username — the one set back on the [02 ‐ OS on NVMe/Step 1/Customization/User account](02-‐-os-on-nvme#step-1) section. If you chose a different username, substitute it in the commands below.
 
 <br>
 
