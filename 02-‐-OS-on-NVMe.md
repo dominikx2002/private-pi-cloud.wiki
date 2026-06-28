@@ -215,7 +215,13 @@ You should see `nvme0n1p2` mounted at `/` and using the full disk size. The SD c
 
 A good result looks like:<br>
 
-<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/lsblk.png" width="600"/>
+```bash
+admin@pi-cloud:~ $ lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+nvme0n1     259:0    0 931.5G  0 disk
+├─nvme0n1p1 259:1    0   512M  0 part /boot/firmware
+└─nvme0n1p2 259:2    0   931G  0 part /
+```
 
 ***
 
