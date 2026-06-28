@@ -13,10 +13,10 @@ This page installs **Docker** — the engine that runs every **_service_** in th
 
 Docker runs applications inside **containers** — self-contained boxes that bundle an app together with everything it needs to run (libraries, dependencies, a mini-filesystem). Instead of installing Immich, Nextcloud, PostgreSQL, MariaDB and Redis directly onto the Pi (where their versions would clash and uninstalling cleanly would be painful), each runs in its own isolated container.
 
-> For this project it gives you three big adventages:
-> * **Isolation** — Immich's PostgreSQL and Nextcloud's MariaDB run side by side without ever seeing or conflicting with each other. Each app carries its own dependencies.
-> * **Safe updates** — you can update or remove one container without touching the rest. Your *data* lives on the disk (not inside the container), so it survives rebuilds and updates untouched.
-> * **Reproducibility** — the entire setup becomes "a few compose files + data folders." Moving to new hardware, or rebuilding after a disaster, is just copying those.
+For this project it gives you three big adventages:
+* **Isolation** — Immich's PostgreSQL and Nextcloud's MariaDB run side by side without ever seeing or conflicting with each other. Each app carries its own dependencies.
+* **Safe updates** — you can update or remove one container without touching the rest. Your *data* lives on the disk (not inside the container), so it survives rebuilds and updates untouched.
+* **Reproducibility** — the entire setup becomes "a few compose files + data folders." Moving to new hardware, or rebuilding after a disaster, is just copying those.
 
 > [!TIP] 
 > A few terms you'll see throughout the Wiki:
