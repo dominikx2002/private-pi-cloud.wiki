@@ -47,7 +47,7 @@ sudo sh get-docker.sh
 > [!TIP]
 > Once installed, you can delete the script — it's no longer needed: 
 > ```bash
-> rm get-docker.sh
+> sudo rm get-docker.sh
 > ```
 
 ***
