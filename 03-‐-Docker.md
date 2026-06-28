@@ -3,6 +3,12 @@ This page installs **Docker** — the engine that runs every service in this pro
 > [!NOTE]
 > **Placeholders used:** `<USER>` is your Linux username. Substitute your own value. Every command below is explained in a "What this does" note.
 
+***
+
+<br>
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" height="300" align="absmiddle"/>
+          
 ## What is Docker, and why use it?
 
 Docker runs applications inside **containers** — self-contained boxes that bundle an app together with everything it needs to run (libraries, dependencies, a mini-filesystem). Instead of installing Immich, Nextcloud, PostgreSQL, MariaDB and Redis directly onto the Pi (where their versions would clash and uninstalling cleanly would be painful), each runs in its own isolated container.
