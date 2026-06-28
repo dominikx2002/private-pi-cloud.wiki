@@ -8,7 +8,7 @@ This page installs **Docker** — the engine that runs every service in this pro
 <br>
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" height="300"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" height="200"/>
 </div>
           
 ## What is Docker, and why use it?
