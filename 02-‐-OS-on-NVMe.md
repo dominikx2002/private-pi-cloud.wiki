@@ -10,7 +10,7 @@ The SD card is used **only to bootstrap** the system. The final goal is to run e
 <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/raspberrypi-original-wordmark.svg" width="400" align="absmiddle"/>
 </div>
 
-# About the Operating System
+# About the Operating System <img src="https://cdn.simpleicons.org/raspberrypi/C51A4A" width="30" align="absmiddle"/> 
 This project runs on **Raspberry Pi OS Lite (64-bit)** - the first party OS, in its minimal "Lite" edition with no desktop environment. A home server is **_\*headless\*_**:
 you never attach a monitor or keyboard, you manage it entirely over SSH. The desktop would only waste RAM and disk on a graphical interface you'd never see, so Lite keeps the system lean and leaves the Pi's resources for what matters - Immich and Nextcloud. The 64-bit build is required: the Pi 5 is a 64-bit machine and the Docker images for these apps are built for `arm64`.
 
