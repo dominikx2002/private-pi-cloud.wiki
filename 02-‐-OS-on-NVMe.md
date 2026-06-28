@@ -101,7 +101,7 @@ lsblk
 ```
 > `lsblk` ("list block devices") lists all storage devices and their partitions. Look for a device named `nvme0n1` — that's your SSD. Its reported size will be a bit smaller than the capacity printed on the box (for example, a drive sold as "1 TB" shows as roughly 931 GiB). This is normal: manufacturers count 1 TB as 1,000,000,000,000 bytes, while the system measures in binary units (GiB), so the number always looks a little lower. The SD card appears separately as `mmcblk0`.
 
-If the disk shows up, you can skip to the [4 Step](02-‐-os-on-nvme#4---step-4) section. If it doesn't, dig a little deeper:
+If the disk shows up, you can skip to the [4 Step](02-‐-os-on-nvme#4---step) section. If it doesn't, dig a little deeper:
 ```bash
 lspci
 ```
