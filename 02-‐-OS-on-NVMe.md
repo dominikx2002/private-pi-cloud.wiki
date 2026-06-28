@@ -17,7 +17,8 @@ you never attach a monitor or keyboard, you manage it entirely over SSH. The des
 
 <br>
 
-# Step 1 - Flash Raspberry Pi OS to the microSD
+# Step 1 
+## Flash Raspberry Pi OS to the microSD
 On your computer (Mac/PC), install **Raspberry Pi Imager** from [Official RaspberryPi Website](https://www.raspberrypi.com/software/). Insert the microSD card into the reader and set:
 * **Device**: Raspberry Pi 5
 * **Operating System**: Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)
@@ -40,7 +41,8 @@ Once the configuration is complete, safely eject the microSD card. That's it for
 
 <br>
 
-# Step 2 - First boot, updates, and bootloader
+# Step 2 
+## First boot, updates, and bootloader
 > [!NOTE]
 > You can also configure the Pi directly by attaching a monitor and keyboard to it — but the whole point of a headless setup is doing it remotely over SSH. To do that, your own computer needs an **SSH client**. On **macOS and Linux** it's built in (just open the Terminal); on **Windows** it's normally included too. SSH is available almost everywhere by default, but if for some reason it isn't, see the official Raspberry Pi guide on how to set it up: [Raspberry Pi — Remote access (SSH)](https://www.raspberrypi.com/documentation/computers/remote-access.html).
 
@@ -89,7 +91,8 @@ vcgencmd bootloader_version
 
 <br>
 
-# Step 3 - Confirm the NVMe is detected
+# Step 3 
+## Confirm the NVMe is detected
 
 Before cloning anything, make sure the Pi actually sees the disk:
 
@@ -126,7 +129,8 @@ dmesg | grep -i nvme
 
 <br>
 
-# Step 4 - Clone the system onto the NVMe
+# Step 4 
+## Clone the system onto the NVMe
 We **clone** the running system from the SD card to the NVMe rather than flashing a fresh image. For a headless setup this is safer: the clone carries your working configuration 1:1 (SSH, user, Wi-Fi, hostname), so there's no risk of locking yourself out of the new disk. Since the SD install is brand-new, there's no cruft to carry over.
 
 ### Install `rpi-clone`, the tool that does the cloning:
@@ -164,7 +168,8 @@ It then copies everything (a few minutes). `rpi-clone` automatically sets the co
 
 <br>
 
-# Step 5 - Set the boot order (NVMe first, SD as fallback)
+# Step 5 
+## Set the boot order (NVMe first, SD as fallback)
 Tell the Pi to boot from the NVMe first, and fall back to the SD card if the NVMe ever fails:
 ```bash
 sudo EDITOR=nano rpi-eeprom-config --edit
@@ -184,7 +189,8 @@ Save with `Ctrl+O` then `Enter`, and exit with `Ctrl+X`. The change is applied o
 
 <br>
 
-# Step 6 - Reboot and verify you're running from the NVMe
+# Step 6 
+## Reboot and verify you're running from the NVMe
 Leave the SD card in for now (we want to confirm the Pi chooses the NVMe anyway):
 ```bash
 sudo reboot
@@ -210,7 +216,8 @@ A good result looks like:<br>
 
 <br>
 
-# Step 7 - Retire the SD card to rescue duty
+# Step 7 
+## Retire the SD card to rescue duty
 Now make the SD card your emergency boot media:
 ```bash
 sudo poweroff
