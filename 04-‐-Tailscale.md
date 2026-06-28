@@ -1,7 +1,7 @@
 This page sets up **Tailscale** — the **_secure, private network_** that lets you (and later your family) reach the Pi from anywhere, without exposing anything to the public internet. By the end, your Pi is part of your own private network, reachable by name, and ready to serve Nextcloud and Immich over HTTPS.
 
 > [!NOTE]
-> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. `<TAILNET>` is a placeholder for your own Tailscale network name (e.g. `tail53f8fd`) — you'll find your real one in [Step 3](step-3).
+> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. `<TAILNET>` is a placeholder for your own Tailscale network name (e.g. `tail53f8fd`) — you'll find your real one in [Step 3](04-‐-tailscale#step-3).
 
 <br>
 
