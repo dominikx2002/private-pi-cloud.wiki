@@ -254,6 +254,17 @@ lsblk
 
 <br>
 
+# Troubleshooting
+**`lsblk`** doesn't show **`nvme0n1`**. Add `dtparam=nvme` to `/boot/firmware/config.txt` and `reboot`. If still missing, re-seat the FPC ribbon cable in the case (power off first). Confirm the drive is at least seen at the hardware level with `lspci`.
+
+**`Input/output error`** or commands suddenly fail (**`command not found`**). The NVMe "dropped off" the bus — almost always **underpowered**. Restart physically (unplug power, wait 30 s, replug). Check for voltage drops with `vcgencmd get_throttled` (`0x0` = fine; anything else = under-voltage → use the official 27 W supply). See the [[09 ‐ Troubleshooting]] page.
+
+**`pi-cloud.local` won't connect**. Use the Pi's IP from your router, or wait longer for first boot. mDNS (`.local`) can take a moment to register.
+
+***
+
+<br>
+
 # Checkpoint - Stage complete
 You now have:
 - [x] a clean Raspberry Pi OS Lite system running entirely from the NVMe SSD,
@@ -262,14 +273,3 @@ You now have:
 - [x] working SSH access.
 
 This is the foundation. Next: [[03 ‐ Docker]] - install the container engine and lay out a tidy folder structure for all the services.
-
-***
-
-<br>
-
-# Troubleshooting
-**`lsblk`** doesn't show **`nvme0n1`**. Add `dtparam=nvme` to `/boot/firmware/config.txt` and `reboot`. If still missing, re-seat the FPC ribbon cable in the case (power off first). Confirm the drive is at least seen at the hardware level with `lspci`.
-
-**`Input/output error`** or commands suddenly fail (**`command not found`**). The NVMe "dropped off" the bus — almost always **underpowered**. Restart physically (unplug power, wait 30 s, replug). Check for voltage drops with `vcgencmd get_throttled` (`0x0` = fine; anything else = under-voltage → use the official 27 W supply). See the [[09 ‐ Troubleshooting]] page.
-
-**`pi-cloud.local` won't connect**. Use the Pi's IP from your router, or wait longer for first boot. mDNS (`.local`) can take a moment to register.
