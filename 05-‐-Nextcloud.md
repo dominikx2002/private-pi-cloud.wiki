@@ -6,10 +6,14 @@ This page deploys **Nextcloud** — your private *iCloud Drive*: files, document
 <br>
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/assets/logo_nextcloud_blue.svg" height="110"/>
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/logo_nextcloud_blue.svg" width="270"/>
 </div>
 
-# What is this stage about?
+# What is Nextcloud?
+
+[Nextcloud](https://nextcloud.com/) is a free, open-source platform for hosting your own files, calendars, contacts and more — think of it as a self-hosted **iCloud Drive** or Dropbox that runs entirely on your hardware. You get the convenience of cloud sync (desktop and mobile apps, sharing, versioning) while your data never leaves your home. For anything beyond this guide, the [official Nextcloud documentation](https://docs.nextcloud.com/) is excellent and worth bookmarking.
+
+## How it runs here
 
 Nextcloud doesn't run as a single program — it's a small team of cooperating containers:
 
