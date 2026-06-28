@@ -182,8 +182,7 @@ BOOT_ORDER=0xf416
 ```
 Save with `Ctrl+O` then `Enter`, and exit with `Ctrl+X`. The change is applied on the next reboot.
 
-> [!NOTE]
-**How to read `0xf416`** (right to left): `6` = NVMe, `1` = SD card, `4` = USB, `f` = restart/loop. So the Pi tries **NVMe first**, then SD card, then USB. This gives you automatic fallback: if the NVMe ever won't boot, the rescue SD card takes over by itself - even if it's left in the slot.
+> **How to read `0xf416`** (right to left): `6` = NVMe, `1` = SD card, `4` = USB, `f` = restart/loop. So the Pi tries **NVMe first**, then SD card, then USB. This gives you automatic fallback: if the NVMe ever won't boot, the rescue SD card takes over by itself - even if it's left in the slot.
 
 ***
 
