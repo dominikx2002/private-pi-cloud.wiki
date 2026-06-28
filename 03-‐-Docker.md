@@ -13,18 +13,17 @@ This page installs **Docker** — the engine that runs every **_service_** in th
 
 Docker runs applications inside **containers** — self-contained boxes that bundle an app together with everything it needs to run (libraries, dependencies, a mini-filesystem). Instead of installing Immich, Nextcloud, PostgreSQL, MariaDB and Redis directly onto the Pi (where their versions would clash and uninstalling cleanly would be painful), each runs in its own isolated container.
 
-For this project that gives you three big wins:
+> For this project it gives you three big adventages:
+> * **Isolation** — Immich's PostgreSQL and Nextcloud's MariaDB run side by side without ever seeing or conflicting with each other. Each app carries its own dependencies.
+> * **Safe updates** — you can update or remove one container without touching the rest. Your *data* lives on the disk (not inside the container), so it survives rebuilds and updates untouched.
+> * **Reproducibility** — the entire setup becomes "a few compose files + data folders." Moving to new hardware, or rebuilding after a disaster, is just copying those.
 
-* **Isolation** — Immich's PostgreSQL and Nextcloud's MariaDB run side by side without ever seeing or conflicting with each other. Each app carries its own dependencies.
-* **Safe updates** — you can update or remove one container without touching the rest. Your *data* lives on the disk (not inside the container), so it survives rebuilds and updates untouched.
-* **Reproducibility** — the entire setup becomes "a few compose files + data folders." Moving to new hardware, or rebuilding after a disaster, is just copying those.
-
-A few terms you'll see throughout the Wiki:
-
-* **Image** — a read-only template for a container (e.g. the official `nextcloud` image). You download it once; containers are created from it.
-* **Container** — a running instance of an image (the actual app, live).
-* **Volume / bind mount** — how a container's data is stored on the Pi's disk so it persists even if the container is deleted.
-* **Docker Compose** — a tool that defines a whole multi-container app in one `docker-compose.yml` file, so you start everything with a single command.
+> [!TIP] 
+> A few terms you'll see throughout the Wiki:
+> * **`Image`** — a read-only template for a container (e.g. the official nextcloud image). You download it once; containers are created from it.
+> * **`Container`** — a running instance of an image (the actual app, live).
+> * **`Volume` / `bind mount`** — how a container's data is stored on the Pi's disk so it persists even if the container is deleted.
+> * **`Docker Compose`** — a tool that defines a whole multi-container app in one `docker-compose.yml` file, so you start everything with a single command.
 
 ---
 
