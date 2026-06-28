@@ -30,17 +30,28 @@ Docker Compose lets us define all three in one `docker-compose.yml` and start th
 # Step 1
 ## Create the secrets file (`.env`)
 
-Move into the Nextcloud config folder you created on the [[03 ‐ Docker]] page, and generate a `.env` file with two strong, random database passwords:
+Move into the Nextcloud config folder you created on the [[03 ‐ Docker]] page:
 
 ```bash
 cd ~/docker/nextcloud
+```
+
+Generate a `.env` file with two strong, random database passwords: 
+```bash
 cat > .env <<EOF
 MYSQL_ROOT_PASSWORD=$(openssl rand -hex 24)
 MYSQL_PASSWORD=$(openssl rand -hex 24)
 EOF
+```
+> `cat > .env <<EOF ... EOF` writes everything between the `EOF` markers into a new file called `.env`. `openssl rand -hex 24` generates a random 48-character hex string — a strong password you never have to type or even see.
+
+Restrict the file's permissions so that only you can read and write it.
+```bash
 chmod 600 .env
 ```
-> `cd` moves into the folder. `cat > .env <<EOF ... EOF` writes everything between the `EOF` markers into a new file called `.env`. `openssl rand -hex 24` generates a random 48-character hex string — a strong password you never have to type or even see. `chmod 600 .env` locks the file so only your user can read it. These two passwords are used by the database container; you don't need to memorise them.
+> These two passwords are used by the database container; you don't need to memorise them.
+
+<br>
 
 Check it was written (you'll see two long random values):
 
@@ -48,8 +59,8 @@ Check it was written (you'll see two long random values):
 cat .env
 ```
 
-> [!IMPORTANT]
-> **Never commit `.env` to a public repository** — it contains real passwords. When you publish your repo, add `.env` to `.gitignore` and instead include a `.env.example` with placeholder values. This is covered on the [[Home]] page's security notes.
+> [!CAUTION]
+> **Never share `.env` anywhere public** — it contains real passwords. This is covered on the [[Home]] page's security notes.
 
 ***
 
@@ -58,7 +69,9 @@ cat .env
 # Step 2
 ## Set the data folder's ownership
 
-Inside its container, Nextcloud runs as the user `www-data`, which has the numeric ID **33**. For Nextcloud to be able to write your files, the data folder on the Pi must be owned by that ID:
+Inside its container, Nextcloud runs as the user `www-data`, which has the numeric ID **33**. For Nextcloud to be able to write your files, the data folder on the Pi must be owned by that ID.
+
+Use the command bellow:
 
 ```bash
 sudo chown -R 33:33 ~/data/nextcloud
