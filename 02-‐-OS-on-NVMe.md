@@ -52,7 +52,7 @@ Insert the card into the Pi and connect the official power supply. If you chose 
 ssh admin@pi-cloud.local
 ```
 > `ssh` opens a [secure remote shell](https://en.wikipedia.org/wiki/Secure_Shell) - a text
-> session on the Pi from your own computer. `admin` is the username you set in the Imager, and `pi-cloud.local` is the Pi's address on your home network (the hostname + `.local`, resolved automatically by mDNS). The first time you connect, it asks you to confirm the host's fingerprint - type `yes`, then enter your password set in [Step 1/Customization/User account](02-‐-os-on-nvme#step-1---flash-raspberry-pi-os-to-the-microsd)
+> session on the Pi from your own computer. `admin` is the username you set in the Imager, and `pi-cloud.local` is the Pi's address on your home network (the hostname + `.local`, resolved automatically by mDNS). The first time you connect, it asks you to confirm the host's fingerprint - type `yes`, then enter your password set in [Step 1/Customization/User account](02-‐-os-on-nvme#flash-raspberry-pi-os-to-the-microsd)
 
 >[!TIP]
 If `pi-cloud.local` doesn't resolve, find the Pi's IP address in your router's device list and connect with `ssh admin@<IP>` instead.
