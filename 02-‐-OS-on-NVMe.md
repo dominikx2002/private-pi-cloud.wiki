@@ -7,7 +7,7 @@ The SD card is used **only to bootstrap** the system. The final goal is to run e
 <br>
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/raspberrypi-original-wordmark.svg" width="600" align="absmiddle"/>
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/raspberrypi-original-wordmark.svg" width="400" align="absmiddle"/>
 </div>
 
 # <img src="https://cdn.simpleicons.org/raspberrypi/C51A4A" width="40" align="absmiddle"/> About the Operating System
