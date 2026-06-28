@@ -157,7 +157,7 @@ git clone https://github.com/geerlingguy/rpi-clone.git
 ```bash
 cd ~/rpi-clone
 ```
-> `cd ~/rpi-clone` moves you into the downloaded folder.
+> moves you into the downloaded folder.
 ```bash
 sudo cp rpi-clone rpi-clone-setup /usr/local/sbin
 ```
