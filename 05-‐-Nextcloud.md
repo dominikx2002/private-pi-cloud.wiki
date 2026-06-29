@@ -221,8 +221,14 @@ On a device with Tailscale connected (and any other VPN turned **off**), open:
 ```
 https://pi-cloud.<TAILNET>.ts.net
 ```
+> [!IMPORTANT]
+> Remember, you can only connect to Nextcloud with Tailscale enabled connection.
 
 You'll see Nextcloud's first-run screen. Create the **administrator account** — choose a username like `admin` and a strong password. This account manages the server (users, settings, apps).
+
+After logging in with the new administrator account, you should see the page like this:
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/nextcloud-admin.png" width="600">
 
 > [!TIP]
 > **Separate roles.** Use the `admin` account only for managing the server. For your own day-to-day files, create a **separate normal user** for yourself (next step). It's the same good habit as not browsing the web logged in as root.
