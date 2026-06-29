@@ -178,6 +178,15 @@ Confirm all three are running:
 docker compose ps
 ```
 > lists the containers in this stack. You should see `nextcloud`, `nextcloud-db`, and `nextcloud-redis`, all with status `Up`. If `nextcloud` keeps restarting, give it a minute (it waits for the database on first run), then check logs with `docker compose logs -f app`.
+>
+>The result should look like this — all three containers with status `Up`:
+> ```console
+> admin@pi-cloud:~/docker/nextcloud $ docker compose ps
+> NAME              IMAGE              COMMAND                  SERVICE   CREATED      STATUS          PORTS
+> nextcloud         nextcloud:apache   "/entrypoint.sh apac…"   app       3 days ago   Up 12 minutes   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+> nextcloud-db      mariadb:11.8       "docker-entrypoint.s…"   db        3 days ago   Up 12 minutes   3306/tcp
+> nextcloud-redis   redis:alpine       "docker-entrypoint.s…"   redis     3 days ago   Up 12 minutes   6379/tcp
+> ```
 
 ***
 
