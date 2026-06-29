@@ -1,7 +1,9 @@
 This page deploys **Nextcloud** — your private *iCloud Drive*: files, documents, contacts, calendars, all stored on your own disk. You'll run it with Docker Compose, then serve it securely over HTTPS through Tailscale.
 
 > [!NOTE]
-> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. `<TAILNET>` is your Tailscale network name from the [[04 ‐ Tailscale]] page (e.g. `tail53f8fd`). Substitute your own values in the commands and files below.
+> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. 
+>
+> `<TAILNET>` is your Tailscale network name from the [[04 ‐ Tailscale]] page (e.g. `tail53f8fd`). Substitute your own values in the commands and files below.
 
 <br>
 
@@ -91,7 +93,7 @@ This file defines all three containers. Create it in the same folder:
 nano ~/docker/nextcloud/docker-compose.yml
 ```
 
-Paste the following (remember to substitute your `<TAILNET>` and, if different, your username in the data path):
+Paste the following (remember to substitute your `<TAILNET>`, your username (`admin`) in the data path and hostname (`pi-cloud`)):
 
 ```yaml
 services:
@@ -146,17 +148,11 @@ volumes:
 
 Save with `Ctrl+O`, `Enter`, then exit with `Ctrl+X`.
 
-### What the important parts mean
+### Understanding the compose file
 
-* **`image: mariadb:11.8`** — pins a specific, Nextcloud-supported MariaDB version (see the warning below — this matters).
-* **`restart: unless-stopped`** — containers restart automatically after a reboot or crash, so your cloud comes back on its own.
-* **`volumes:`** — `db_data` and `nextcloud_app` are Docker-managed volumes (the database and the app's internal files). The line `/home/admin/data/nextcloud:/var/www/html/data` is a **bind mount**: it maps your real data folder on the Pi into the container, so your files live at `~/data/nextcloud`, exactly where you set ownership in Step 2.
-* **`ports: "8080:80"`** — exposes Nextcloud on port **8080** of the Pi. Tailscale will wrap this in HTTPS in Step 5.
-* **`NEXTCLOUD_TRUSTED_DOMAINS`** — the addresses Nextcloud will accept requests on. Your Tailscale domain must be listed, or Nextcloud blocks access with an "untrusted domain" error.
-* **`TRUSTED_PROXIES` + `OVERWRITEPROTOCOL` / `OVERWRITEHOST` / `OVERWRITECLIURL`** — these tell Nextcloud "you're sitting behind a reverse proxy (Tailscale), the real address users see is `https://pi-cloud.<TAILNET>.ts.net`, and the real protocol is HTTPS." Without them, Nextcloud generates broken `http://` links and login loops when accessed through Tailscale.
+The `docker-compose.yml` above defines all three services. **Every single line is explained with inline comments in the repo version** — see [`nextcloud/docker-compose.yml`](https://github.com/dominikx2002/private-pi-cloud/blob/main/nextcloud/docker-compose.yml).
 
-> [!WARNING]
-> **Do not use `image: mariadb:lts`.** The `lts` tag can pull a MariaDB version newer than Nextcloud supports (e.g. 12.x), and Nextcloud will refuse to start or behave unpredictably. Pin a known-supported version like **`mariadb:11.8`**. If you already started the stack with the wrong version, the database volume is now initialised with it — you must remove that volume and recreate it (only safe while the database is still empty): `docker compose down` then `docker volume rm nextcloud_db_data`, then start again.
+It's worth reading through those comments rather than just pasting the file: you're configuring a server that will hold your's data, and understanding *why* each setting is there (especially the database version pin and the `TRUSTED_PROXIES` / `OVERWRITE*` reverse-proxy settings) is what lets you fix things confidently when something doesn't behave. Blindly copying config you don't understand is how small problems turn into stuck ones.
 
 ***
 
@@ -165,7 +161,11 @@ Save with `Ctrl+O`, `Enter`, then exit with `Ctrl+X`.
 # Step 4
 ## Start the stack
 
-From the `~/docker/nextcloud` folder:
+Go to `~/docker/nextcloud` folder:
+```bash
+cd ~/docker/nextcloud
+```
+and run:
 
 ```bash
 docker compose up -d
