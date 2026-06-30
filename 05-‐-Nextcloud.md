@@ -148,11 +148,12 @@ volumes:
 
 Save with `Ctrl+O`, `Enter`, then exit with `Ctrl+X`.
 
-### Understanding the compose file
-
-The `docker-compose.yml` above defines all three services. **Every single line is explained with inline comments in the repo version** — see [`nextcloud/docker-compose.yml`](https://github.com/dominikx2002/private-pi-cloud/blob/main/nextcloud/docker-compose.yml).
-
-It's worth reading through those comments rather than just pasting the file: you're configuring a server that will hold your's data, and understanding *why* each setting is there (especially the database version pin and the `TRUSTED_PROXIES` / `OVERWRITE*` reverse-proxy settings) is what lets you fix things confidently when something doesn't behave. Blindly copying config you don't understand is how small problems turn into stuck ones.
+> [!IMPORTANT]
+> Understanding the compose file
+>
+> The `docker-compose.yml` above defines all three services. **Every single line is explained with inline comments in the repo version** — see [`nextcloud/docker-compose.yml`](https://github.com/dominikx2002/private-pi-cloud/blob/main/nextcloud/docker-compose.yml).
+>
+> It's worth reading through those comments rather than just pasting the file: you're configuring a server that will hold your's data, and understanding *why* each setting is there (especially the database version pin and the `TRUSTED_PROXIES` / `OVERWRITE*` reverse-proxy settings) is what lets you fix things confidently when something doesn't behave. Blindly copying config you don't understand is how small problems turn into stuck ones.
 
 ***
 
