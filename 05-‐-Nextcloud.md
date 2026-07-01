@@ -241,7 +241,11 @@ After logging in with the new administrator account, you should see the page lik
 # Step 7
 ## Post-install fixes (`occ`)
 
-A fresh Nextcloud shows a few warnings under **Administration settings → Overview**. Clear them with `occ`, Nextcloud's command-line tool. Each command runs *inside* the container, as the `www-data` user:
+A fresh Nextcloud shows a few warnings under **Administration settings → Overview**. 
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/nextcloud-overview.png" width="600">
+
+Clear them with `occ`, Nextcloud's command-line tool. Each command runs *inside* the container, as the `www-data` user:
 
 ```bash
 docker exec -u www-data nextcloud php occ maintenance:repair --include-expensive
@@ -270,9 +274,62 @@ After these, refresh the Overview page — most or all warnings should be gone.
 # Step 8
 ## Create your daily user
 
-In **Administration settings → Users**, create a normal account for yourself (e.g. `dominik`) with a quota of **Unlimited** (matching the shared-pool design from the [[01 ‐ Hardware & Design]] page). Log out of `admin` and use this account for everyday files.
+In **Administration settings → Users**, create a normal account for yourself (e.g. `yourName`) with a quota of **Unlimited** (matching the shared-pool design from the [[01 ‐ Hardware & Design]] page). Log out of `admin` and use this account for everyday files. 
+
+> [!CAUTION]
+> If for you used for Admin account your personal e-mail you `can't` use it again for the new account. 
 
 Family accounts can be added the same way later, whenever they actually need file storage.
+
+***
+
+<br>
+
+# Troubleshooting
+
+* **"Access through untrusted domain."** Your Tailscale address isn't in `NEXTCLOUD_TRUSTED_DOMAINS`. Add it in `docker-compose.yml` and restart with 
+  ```bash 
+  docker compose up -d
+  ```
+  You can also add it directly: 
+  ```bash
+  docker exec -u www-data nextcloud php occ config:system:set trusted_domains 1 --value=pi-cloud.<TAILNET>.ts.net`
+  ```
+
+* **The `nextcloud` container keeps restarting / database errors on first start.** Usually the MariaDB version (see the warning in Step 3). Confirm `image: mariadb:11.8`. If you first started with `mariadb:lts`, the volume is stuck on the wrong version: 
+  ```bash
+  docker compose down
+  ```
+  then: 
+  ```bash
+  docker volume rm nextcloud_db_data
+  ```
+  > (only while empty — this deletes the database),
+  
+  then 
+  ```bash
+  docker compose up -d
+  ```
+
+* **Login loop or broken `http://` links when accessing via Tailscale.** The `OVERWRITEPROTOCOL` / `OVERWRITEHOST` / `TRUSTED_PROXIES` settings are missing or wrong in `docker-compose.yml`. Confirm they match your tailnet domain, then    
+  ```bash
+  docker compose up -d
+  ```
+
+* **Can't reach the page at all.** Make sure Tailscale is connected and **any other VPN is disabled** (see the [04 ‐ Tailscale/Troubleshooting](04-‐-tailscale#troubleshooting)). Check 
+  ```bash
+  tailscale serve status
+  ``` 
+  shows the mapping; if not, re-run the 
+  ```bash
+  tailscale serve
+  ```
+  command from [Step 5](05-‐-nextcloud#step-5).
+
+* **`502 Bad Gateway` right after starting.** Nextcloud is still initialising on first run. Wait a minute and refresh; check progress with 
+  ```bash
+  docker compose logs -f app
+  ```
 
 ***
 
@@ -290,19 +347,3 @@ You now have:
 - [x] post-install warnings cleared.
 
 Next: **[[06 ‐ Immich]]** — deploy the photo cloud (your iCloud Photos replacement) over HTTPS on its own port.
-
-***
-
-<br>
-
-# Troubleshooting
-
-* **"Access through untrusted domain."** Your Tailscale address isn't in `NEXTCLOUD_TRUSTED_DOMAINS`. Add it in `docker-compose.yml` and restart with `docker compose up -d`. You can also add it directly: `docker exec -u www-data nextcloud php occ config:system:set trusted_domains 1 --value=pi-cloud.<TAILNET>.ts.net`.
-
-* **The `nextcloud` container keeps restarting / database errors on first start.** Usually the MariaDB version (see the warning in Step 3). Confirm `image: mariadb:11.8`. If you first started with `mariadb:lts`, the volume is stuck on the wrong version: `docker compose down`, then `docker volume rm nextcloud_db_data` (only while empty — this deletes the database), then `docker compose up -d`.
-
-* **Login loop or broken `http://` links when accessing via Tailscale.** The `OVERWRITEPROTOCOL` / `OVERWRITEHOST` / `TRUSTED_PROXIES` settings are missing or wrong in `docker-compose.yml`. Confirm they match your tailnet domain, then `docker compose up -d`.
-
-* **Can't reach the page at all.** Make sure Tailscale is connected and **any other VPN is disabled** (see the [[04 ‐ Tailscale]] troubleshooting). Check `tailscale serve status` shows the mapping; if not, re-run the `tailscale serve` command from Step 5.
-
-* **`502 Bad Gateway` right after starting.** Nextcloud is still initialising on first run. Wait a minute and refresh; check progress with `docker compose logs -f app`.
