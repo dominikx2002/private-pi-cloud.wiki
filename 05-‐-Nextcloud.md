@@ -210,6 +210,9 @@ tailscale serve status
 ```
 > should show `https://pi-cloud.<TAILNET>.ts.net` proxying to `http://localhost:8080`. Nextcloud is now reachable securely at that address from any device in your tailnet.
 
+> [!TIP]
+> **Test it from outside your home network.** The whole point of Tailscale is reaching your cloud when you're *away*. To confirm it works, take your phone **off your home Wi-Fi** — turn Wi-Fi off and use mobile data (5G/LTE) instead — make sure **Tailscale is connected** (and no other VPN is active), then open `https://pi-cloud.<TAILNET>.ts.net` in the browser. If Nextcloud loads with a padlock over mobile data, your remote access is working: you can now reach your files from anywhere in the world, not just at home.
+
 ***
 
 <br>
