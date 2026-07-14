@@ -6,7 +6,7 @@ This page deploys **Immich** — your private *iCloud Photos* / *Google Photos*:
 <br>
 
 <div align="center">
-<img src="https://cdn.simpleicons.org/immich/4250af" height="110"/>
+<img src="https://ui.immich.app/_app/immutable/assets/immich-logo-inline-dark.C4PioLn8.svg" height="180"/>
 </div>
 
 # What is Immich?
