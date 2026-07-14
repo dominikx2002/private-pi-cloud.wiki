@@ -1,7 +1,9 @@
 This page deploys **Immich** — your private *iCloud Photos* / *Google Photos*: automatic phone backup, a fast timeline, face and object recognition, and search — all stored as plain files on your own disk. Unlike Nextcloud, Immich ships its **own official** compose file, so you download and configure theirs rather than writing one.
 
 > [!NOTE]
-> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. `<TAILNET>` is your Tailscale network name from the [[04 ‐ Tailscale]] page. Substitute your own values.
+> This guide uses `admin` as the Linux username and `pi-cloud` as the hostname. 
+>
+> `<TAILNET>` is your Tailscale network name from the [[04 ‐ Tailscale]] page (e.g. `tail53f8fd`). Substitute your own values in the commands and files below.
 
 <br>
 
