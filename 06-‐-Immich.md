@@ -174,6 +174,8 @@ Enter:
 https://pi-cloud.<TAILNET>.ts.net:8443
 ```
 
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/immich-domain.png" width="600"/>
+
 Save. This is also the address you (and family) will enter as the **Server Endpoint URL** in the Immich phone app — covered on the [[07 ‐ Phones & Photo Backup]] page.
 
 ***
@@ -188,6 +190,8 @@ Immich decides how to name and arrange your photo files on disk using a **storag
 ```
 {{y}}/{{y}}-{{MM}}-{{dd}}/{{filename}}
 ```
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/immich-settings.png" width="600"/>
 
 This produces a clean, human-readable layout — for example `2024/2024-06-15/IMG_1234.jpg` — under `~/data/immich/library/<user>/`. That readability matters, because this is exactly the plaintext copy you'll browse and back up. **Leaving it at the default is recommended.**
 
@@ -209,6 +213,22 @@ You can defer this until someone actually wants to back up their phone — accou
 
 <br>
 
+# Troubleshooting
+
+* **A container stays `unhealthy` / `starting` for a long time on first run.** The `immich-machine-learning` container is downloading its model (several GB). Give it time and re-check `docker compose ps`. Watch progress with `docker compose logs -f immich-machine-learning`.
+
+* **Can't reach `:8443`.** Check `tailscale serve status` shows the 8443 → 2283 mapping; if not, re-run the `tailscale serve` command from Step 4. Make sure Tailscale is connected and **any other VPN is disabled**.
+
+* **Database won't start / corruption errors.** Almost always a bad `DB_DATA_LOCATION` (Step 2) — it must be on the Pi's native ext4 disk, not a network share. Fix the path in `.env` and restart.
+
+* **Photos won't upload from an iPhone (especially `.MOV` videos).** This is usually iOS's **"Optimize iPhone Storage"** offloading the original file to iCloud, so Immich only sees a placeholder. This — and background-upload quirks on iOS — is covered on the [[07 ‐ Phones & Photo Backup]] page.
+
+* **Port confusion.** Immich listens locally on **2283**; you reach it externally on **8443** through Tailscale. Both are correct — 2283 is the internal port, 8443 is the HTTPS port Tailscale serves it on.
+
+***
+
+<br>
+
 # Checkpoint - Stage complete
 
 You now have:
@@ -221,19 +241,3 @@ You now have:
 - [x] a sensible storage template.
 
 Next: **[[07 ‐ Phones & Photo Backup]]** — connect your phone (and your family's), turn on auto-backup, and set up the home/away addresses.
-
-***
-
-<br>
-
-# Troubleshooting
-
-* **A container stays `unhealthy` / `starting` for a long time on first run.** The `immich-machine-learning` container is downloading its model (several GB). Give it time and re-check `docker compose ps`. Watch progress with `docker compose logs -f immich-machine-learning`.
-
-* **Can't reach `:8443`.** Check `tailscale serve status` shows the 8443 → 2283 mapping; if not, re-run the `tailscale serve` command from Step 4. Make sure Tailscale is connected and **any other VPN is disabled**.
-
-* **Database won't start / corruption errors.** Almost always a bad `DB_DATA_LOCATION` (Step 2) — it must be on the Pi's native ext4 disk, not a network share. Fix the path in `.env` and restart.
-
-* **Photos won't upload from an iPhone (especially `.MOV` videos).** This is usually iOS's **"Optimize iPhone Storage"** offloading the original file to iCloud, so Immich only sees a placeholder. This — and background-upload quirks on iOS — is covered on the [[07 ‐ Phones & Photo Backup]] page.
-
-* **Port confusion.** Immich listens locally on **2283**; you reach it externally on **8443** through Tailscale. Both are correct — 2283 is the internal port, 8443 is the HTTPS port Tailscale serves it on.
