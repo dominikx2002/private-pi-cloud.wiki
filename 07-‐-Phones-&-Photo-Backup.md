@@ -13,8 +13,8 @@ So there are two possible server addresses:
  
 | Where | Address | Tailscale needed? |
 |---|---|---|
-| At home (local Wi-Fi) | `http://pi-cloud.local:2283` (or `http://<PI-LOCAL-IP>:2283`) | |
-| Anywhere (via Tailscale) | `https://pi-cloud.<TAILNET>.ts.net:8443` | X |
+| At home (local Wi-Fi) | `http://pi-cloud.local:2283` (or `http://<PI-LOCAL-IP>:2283`) | NO |
+| Anywhere (via Tailscale) | `https://pi-cloud.<TAILNET>.ts.net:8443` | YES |
  
 > [!TIP]
 > **This is what makes family onboarding easy.** Most people charge their phone at home overnight — which is exactly when a photo backup wants to run. If someone only ever backs up at home, they need **only the Immich app** and the local address. No Tailscale, no second app, nothing to explain. Photos taken while out simply upload when they get home.
