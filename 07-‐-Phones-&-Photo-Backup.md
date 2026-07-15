@@ -27,11 +27,12 @@ So there are two possible server addresses:
 
 ## Install the apps
  
-On your own phone (the "power user" setup, working both at home and away), install **two** apps:
+On your own phone (the setup, working both at home and away), install **two** apps:
  
-1. **Tailscale** — from the App Store / Google Play. Sign in with the **same account** you used on the [[04 ‐ Tailscale]] page. Once signed in, it quietly stays connected; you don't interact with it day to day.
-2. **Immich** — from the App Store / Google Play.
-For a family member who only backs up at home, install **only Immich** (skip Tailscale entirely — see Step 5).
+* **Tailscale** — you most likely already installed and signed this in on the [04 ‐ Tailscale/Step 4/Install Tailscale on your other devices](04-‐-tailscale#step-4) section. If you skipped installing it on your phone back then, do it now: install Tailscale, and sign in with the **same account** as the Pi. Once signed in, it quietly stays connected in the background.
+* **Immich** — install the **Immich** app from the App Store / Google Play. This is the app you'll configure in the next steps.
+
+For a family member who only backs up at home, install **only Immich** (skip Tailscale entirely — see [Step 5](editing-07-‐-phones-&-photo-backup#step-5)).
  
 ***
  
@@ -46,8 +47,12 @@ Open Immich. On the login screen it asks for a **Server Endpoint URL** — this 
 ```
 https://pi-cloud.<TAILNET>.ts.net:8443
 ```
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/iphone-immich-link.png" height="500"/>
  
-Then sign in with the **email and password** of the Immich account (the admin account you created on the [[06 ‐ Immich]] page, or a family member's account).
+Then sign in with the **email and password** of the Immich account (the admin account you created on the [06 ‐ Immich/Step 5/Create the admin account](06-‐-immich#step-5) page.
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/iphone-immich-login.png" height="500"/>
  
 > [!IMPORTANT]
 > If the app can't reach the server, the cause is almost always one of two things: **Tailscale isn't connected**, or **another VPN is running** and hijacking the traffic. Turn the other VPN off — Tailscale and a second VPN don't coexist.
@@ -55,14 +60,16 @@ Then sign in with the **email and password** of the Immich account (the admin ac
 ***
  
 <br>
+
 # Step 3
+
 ## Set both addresses (home + away)
  
 Immich can hold **two** server addresses and switch between them automatically depending on which network the phone is on. This gives you the best of both worlds: at home it connects directly over Wi-Fi (fast, no Tailscale), and away it uses Tailscale.
  
 In the Immich app: **Settings → Networking** (name may vary slightly by version), then:
  
-* Enable the local-network option and give it your **home Wi-Fi network** plus the local address:
+* Enable the local-network option and give it your **home Wi-Fi network name** plus the local address:
 ```
   http://pi-cloud.local:2283
 ```
@@ -70,20 +77,24 @@ In the Immich app: **Settings → Networking** (name may vary slightly by versio
 ```
   https://pi-cloud.<TAILNET>.ts.net:8443
 ```
- 
+
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/iphone-immich-connect-config.png" height="500"/>
+
 Immich now detects which network it's on and picks the right address by itself.
  
 ***
  
 <br>
+
 # Step 4
+
 ## Turn on automatic backup
  
-In the Immich app, open the **backup** section:
- 
-1. Enable **Backup** (auto-backup).
-2. Choose which **albums** to back up — typically "Recents"/"Camera Roll" for everything, or select specific albums.
-3. Optionally restrict uploads to Wi-Fi only, so you don't burn mobile data on videos.
+In the Immich app, open the **backup** section (cloud icon on the top of your screen of main page):
+
+1. Choose which **albums** to back up — click the "select" button and just select everything, or specific albums.
+2. Leave and go down to se the "enable backup" option on the bottom of your screen and turn it on.
+3. Optionally restrict uploads to Wi-Fi only in the settings icon, so you don't burn mobile data on videos.
 The app shows a running count: total assets selected, how many are already backed up, and how many remain. Leave the app open (and the phone charging) for the first big upload — an initial library of a few thousand photos takes a while.
  
 Verify from the Pi that files are really landing on disk:
@@ -96,7 +107,9 @@ find ~/data/immich/library -type f | wc -l
 ***
  
 <br>
+
 # Step 5
+
 ## Onboarding family (the simple path)
  
 For less technical family members, keep it to **one app and one address**:
@@ -119,6 +132,7 @@ That's it. **No Tailscale, no VPN, nothing to configure.** Their photos back up 
 ***
  
 <br>
+
 # One account, several devices
  
 You can sign in to the **same Immich account** from multiple devices (phone, tablet, an old phone). Each device backs up **its own** photos into that one shared library, and Immich detects duplicates, so the same photo arriving from two devices won't be stored twice. Each device also keeps its **own** choice of which albums to back up.
@@ -126,13 +140,7 @@ You can sign in to the **same Immich account** from multiple devices (phone, tab
 ***
  
 <br>
-# ⚠️ The iOS reality check
- 
-This is the one genuine compromise of the whole project, and it's worth understanding — it's an **Apple limitation, not an Immich flaw**:
- 
-* **iOS does not let third-party apps sync invisibly in the background** the way iCloud does. Only Apple's own services get that privilege.
-* In practice: Immich backs up when the app is open, and gets *limited* background time otherwise. So photos may not upload the instant you take them.
-* **The habit that fixes it:** open the Immich app for a moment now and then (especially at home, on the charger). It catches up quickly.
+
 > [!IMPORTANT]
 > **"Optimize iPhone Storage" is the usual culprit** behind uploads that fail or stall — especially large `.MOV` videos. With that setting on, iOS keeps only a small placeholder on the device and the original lives in iCloud, so Immich can't read the real file. If uploads misbehave, check **Settings → Photos** on the iPhone.
  
@@ -142,6 +150,19 @@ This is the one genuine compromise of the whole project, and it's worth understa
 ***
  
 <br>
+
+# Troubleshooting
+ 
+* **App can't reach the server.** Tailscale not connected, or **another VPN is active** — disable it. At home, try the local address (`http://pi-cloud.local:2283`) to isolate the problem.
+* **Uploads time out (`NSURLErrorDomain code=-1001`), usually on `.MOV` videos.** The file is large and the connection is slow (mobile data). It's harmless — Immich retries. Finish the initial backup **at home on Wi-Fi**, with the phone on a charger.
+* **Some photos never upload.** Check **"Optimize iPhone Storage"** (see above) — the original may not be on the device at all. Also confirm the album containing them is actually selected for backup.
+* **Backup stops when the screen locks.** Expected on iOS (background limits). Keep the app in the foreground and the phone plugged in for the initial bulk upload.
+* **Family member's phone can't find `pi-cloud.local`.** Use the Pi's local IP instead, and consider a DHCP reservation in the router so it never changes.
+ 
+***
+ 
+<br>
+
 # Checkpoint - Stage complete
  
 You now have:
@@ -152,14 +173,3 @@ You now have:
 - [x] a simple, one-app path for family members,
 - [x] a clear understanding of the iOS background-sync limitation.
 Next — and this is the important one: **[[08 ‐ Backup (3‐2‐1)]]**. Right now every photo you just uploaded exists in exactly **one** place: that single NVMe drive. "Uploaded to the server" is **not** the same as "safe". The next page fixes that.
- 
-***
- 
-<br>
-# Troubleshooting
- 
-* **App can't reach the server.** Tailscale not connected, or **another VPN is active** — disable it. At home, try the local address (`http://pi-cloud.local:2283`) to isolate the problem.
-* **Uploads time out (`NSURLErrorDomain code=-1001`), usually on `.MOV` videos.** The file is large and the connection is slow (mobile data). It's harmless — Immich retries. Finish the initial backup **at home on Wi-Fi**, with the phone on a charger.
-* **Some photos never upload.** Check **"Optimize iPhone Storage"** (see above) — the original may not be on the device at all. Also confirm the album containing them is actually selected for backup.
-* **Backup stops when the screen locks.** Expected on iOS (background limits). Keep the app in the foreground and the phone plugged in for the initial bulk upload.
-* **Family member's phone can't find `pi-cloud.local`.** Use the Pi's local IP instead, and consider a DHCP reservation in the router so it never changes.
