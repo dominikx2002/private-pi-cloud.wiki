@@ -74,7 +74,9 @@ lsblk
 ```
 > identify the new disk — it'll be something like `sda` with the size of your backup drive. **Be certain** which device it is before the next step.
 
-Format it (⚠️ this **erases** the disk — make sure it's the backup drive, not your NVMe):
+Format it 
+>[!WARNING]
+>(this **erases** the disk — make sure it's the backup drive, not your NVMe):
 
 ```bash
 sudo mkfs.ext4 -L backup /dev/sda1
