@@ -1,8 +1,8 @@
 <div align="center">
-<img src="https://ui.immich.app/_app/immutable/assets/immich-logo-inline-dark.C4PioLn8.svg" height="40" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/logo_nextcloud_blue.svg" height="40" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/tailscale-grey.svg" height="40" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" height="40" align="absmiddle"/>
+<img src="https://ui.immich.app/_app/immutable/assets/immich-logo-inline-dark.C4PioLn8.svg" height="60" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/logo_nextcloud_blue.svg" height="60" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/tailscale-grey.svg" height="60" align="absmiddle"/>&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" height="60" align="absmiddle"/>
 </div>
 
 # Private Pi Cloud
