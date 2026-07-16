@@ -175,4 +175,5 @@ You now have:
 - [x] automatic backup enabled and verified (files appearing under `~/data/immich`),
 - [x] a simple, one-app path for family members,
 - [x] a clear understanding of the iOS background-sync limitation.
+
 Next — and this is the important one: **[[08 ‐ Backup (3‐2‐1)]]**. Right now every photo you just uploaded exists in exactly **one** place: that single NVMe drive. "Uploaded to the server" is **not** the same as "safe". The next page fixes that.
