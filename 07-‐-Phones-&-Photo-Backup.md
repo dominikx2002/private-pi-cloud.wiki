@@ -94,6 +94,9 @@ In the Immich app, open the **backup** section (cloud icon on the top of your sc
 
 1. Choose which **albums** to back up — click the "select" button and just select everything, or specific albums.
 2. Leave and go down to se the "enable backup" option on the bottom of your screen and turn it on.
+
+  <img src="https://raw.githubusercontent.com/dominikx2002/private-pi-cloud/main/assets/backup-enable.jpg" width="400"/><br>
+
 3. Optionally restrict uploads to Wi-Fi only in the settings icon, so you don't burn mobile data on videos.
 The app shows a running count: total assets selected, how many are already backed up, and how many remain. Leave the app open (and the phone charging) for the first big upload — an initial library of a few thousand photos takes a while.
  
