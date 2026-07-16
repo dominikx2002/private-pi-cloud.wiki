@@ -84,9 +84,3 @@ Follow the pages in order. Each is self-contained, with every command explained.
 This is a personal, non-commercial project and is **not affiliated with or endorsed by** any of the projects it uses. Raspberry Pi is a trademark of Raspberry Pi Ltd. Immich, Nextcloud, Tailscale, and Docker are trademarks of their respective owners. All product names and logos are used only to identify the software this guide is built on.
 
 This guide is provided as-is, with no warranty. You are responsible for your own data — which is exactly why the [[08 ‐ Backup (3‐2‐1)]] page matters.
-
-***
-
-<div align="center">
-<sub>Released under the MIT License · Your data, your hardware, your home. @Dominik Serafin</sub>
-</div>
